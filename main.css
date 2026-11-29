@@ -12,7 +12,7 @@ header{
     background-color: #2563eb;
 }
 
-.kontener{
+#kontener{
     background-color: #8dbeee;
 }
 
@@ -26,4 +26,9 @@ header{
 
 .wysoki{
     background-color: lightgreen;
+}
+
+.gotowe{
+    color: crimson;
+    font-style: italic;
 }

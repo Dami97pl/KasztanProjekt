@@ -8,18 +8,58 @@
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <script>
         $(function(){
-            
+            let aktualnyFiltr = "wszystkie";
+
+            $("#formularz").submit(function(e){
+                e.preventDefault();
+
+                let tresc = $("#tresc").val().trim();
+                let priorytet = $("#priorytet").val();
+
+                if (tresc.length < 3) {
+                    $("#blad").text("Treść nie może być pusta i musi mieć co najmniej 3 znaki").css("color", "red");
+                }
+
+                $("#blad").text("");
+
+                let wszystkie = $('#li').length;
+                let ukonczone = $("#li.gotowe").length;
+                let procent = Math.round((ukonczone / wszystkie) * 100);
+                $('#licznik_zadan').text('Zadań: ' + wszystkie + ', ukończonych: ' + ukonczone + ' (' + procent + '%)');
+
+                let wybranyPriorytet = $("#filtr_priorytet").val();
+                let widoczne = 0;
+
+                $("li").each(function(){
+                    let czyGotowe = $(this).hasClass("gotowe");
+                    let pokaz = true;
+
+                    if (pokaz === true) {
+                        $(this).show();
+                        widoczne++;
+                    } else {
+                        $(this).hide();
+                    }
+
+                    if (widoczne === 0){
+                        $("#brak_zadan").show();
+                    } else {
+                        $("#brak_zadan").hide();
+                    }
+                })
+            })
+
         })
     </script>
 </head>
 <body>
-    <div class="kontener">
+    <div id="kontener">
         <header>
             <h1>Menedżer zadań (TO-DO)</h1>
         </header>
 
-        <div class="zawartosc">
-            <form class="formularz">
+        <div id="zawartosc">
+            <form id="formularz">
                 <input type="text" id="tresc" placeholder="Treść zadania (min. 3 znaki)">
                 <select id="priorytet">
                     <option value="niski">Niski</option>
@@ -27,12 +67,13 @@
                     <option value="wysoki">Wysoki</option>
                 </select>
                 <button type="submit">Dodaj</button>
+                <p id="blad"></p>
             </form>
 
-            <div class="filtry">
-                <button type="button" class="filtr_status wszystkie">Wszystkie</button>
-                <button type="button" class="filtr_status aktywne">Aktywne</button>
-                <button type="button" class="filtr_status ukonczone">Ukończone</button>
+            <div id="filtry">
+                <button type="button" id="filtrWszystkie">Wszystkie</button>
+                <button type="button" id="filtrAktywne">Aktywne</button>
+                <button type="button" id="filtrUkonczone">Ukończone</button>
                 <select id="filtr_priorytet">
                     <option value="wszystkie">Wszystkie priorytety</option>
                     <option value="niski">Niski</option>
@@ -41,16 +82,16 @@
                 </select>
             </div>
 
-            <div class="pasek">
-                <div id="licznik_zadan" class="licznik_zadan">Zadań: 0, ukończonych: 0 (0%)</div>
+            <div id="pasek">
+                <div id="licznik_zadan">Zadań: 0, ukończonych: 0 (0%)</div>
                 <button type="button" id="wszystkie_gotowe">Zaznacz wszystkie jako gotowe</button>
                 <button type="button" id="usun_ukonczone">Usuń ukończone</button>
             </div>
 
-            <ul id="lista" class="lista"></ul>
+            <ul id="lista"></ul>
 
-            <div id="brak_zadan" class="brak_zadan">
-                <p>Brak zadań do wyświetlenia</p>
+            <div id="div_brak">
+                <p id="brak_zadan">Brak zadań do wyświetlenia</p>
             </div>
         </div>
     </div>
