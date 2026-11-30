@@ -57,6 +57,47 @@
                 })
             })
 
+            $("#lista").on("click", ".przycisk_gotowe", function(){
+                $(this).toggleClass("gotowe");
+
+                let wszystkie = $("#lista li").length;
+                let ukonczone = $("#lista li.gotowe").length;
+                let procent = Math.round((ukonczone / wszystkie) * 100);
+                $("#licznik_zadan").text("Zadań: " + wszystkie + ", ukończonych: " + ukonczone + " (" + procent + "%)");
+
+                let wybranyPriorytet = $("#filtr_priorytet").val();
+                let widoczne = 0;
+
+                $("#lista li").each(function() {
+                    let czyGotowe = $(this).hasClass("gotowe");
+                    let pokaz = true;
+                    let maPriorytet = $(this).hasClass(wybranyPriorytet);
+
+                    //zrobic ify z aktualnym filtrem i gotowe i priorytetem
+
+                    if(pokaz === true){
+                        $(this).show();
+                        widoczne++;
+                    } else{
+                        $(this).hide();
+                    }
+                })
+
+                if(widocznych === 0){
+                    $("#brak_zadan").show();
+                } else{
+                    $("#brak_zadan").hide();
+                }
+            })
+
+            $("#lista").on("click", ".przycisk_edytuj", function(){
+                
+            })
+
+            $("#lista").on("click", ".przycisk_usun", function(){
+
+            })
+
         })
     </script>
 </head>
