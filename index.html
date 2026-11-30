@@ -38,7 +38,7 @@
                 $("lista li").each(function(){
                     let czyGotowe = $(this).hasClass("gotowe");
                     let pokaz = true;
-                    let maPriorytet = $(this).hasClass(wybranyPriorytet);
+                    let maPriorytet = $(this).children(".etykieta").hasClass(wybranyPriorytet);
 
                     if(pokaz === true) {
                         $(this).show();
@@ -58,7 +58,7 @@
             })
 
             $("#lista").on("click", ".przycisk_gotowe", function(){
-                $(this).toggleClass("gotowe");
+                $(this).parent().toggleClass("gotowe");
 
                 let wszystkie = $("#lista li").length;
                 let ukonczone = $("#lista li.gotowe").length;
