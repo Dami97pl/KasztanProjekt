@@ -15,12 +15,15 @@
 
                 let tresc = $("#tresc").val().trim();
                 let priorytet = $("#priorytet").val();
-
-                if (tresc.length < 3) {
-                    $("#blad").text("Treść nie może być pusta i musi mieć co najmniej 3 znaki").css("color", "red");
+                
+                if(tresc.length < 3){
+                    $("#blad").text("Treść musi mieć co najmniej 3 znaki").css("color", "red");
+                    return;
                 }
 
                 $("#blad").text("");
+
+                $("#lista").append("<li><span class='etykieta " + priorytet + "'>" + priorytet + "</span> <span class='tresc'>" + tresc + "</span> <button type='button' class='przycisk_gotowe'>Gotowe</button> <button type='button' class='przycisk_edytuj'>Edytuj</button> <button type='button' class='przycisk_usun'>Usuń</button></li>");
 
                 let wszystkie = $('#li').length;
                 let ukonczone = $("#li.gotowe").length;
@@ -34,14 +37,14 @@
                     let czyGotowe = $(this).hasClass("gotowe");
                     let pokaz = true;
 
-                    if (pokaz === true) {
+                    if(pokaz === true) {
                         $(this).show();
                         widoczne++;
                     } else {
                         $(this).hide();
                     }
 
-                    if (widoczne === 0){
+                    if(widoczne === 0) {
                         $("#brak_zadan").show();
                     } else {
                         $("#brak_zadan").hide();
