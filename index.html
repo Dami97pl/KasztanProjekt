@@ -27,7 +27,12 @@
                 $("#tresc").val("");
 
                 $("#lista").append("<li><span class='etykieta " + priorytet + "'>" + priorytet + "</span> <span class='tresc'>" + tresc + "</span> <button type='button' class='przycisk_gotowe'>Gotowe</button> <button type='button' class='przycisk_edytuj'>Edytuj</button> <button type='button' class='przycisk_usun'>Usuń</button></li>");
-                
+                if ($("#lista li:visible").length === 0) {
+                    $("#brak_zadan").show();
+                } else {
+                    $("#brak_zadan").hide();
+                }
+
                 let wszystkie = $('#lista li').length;
                 let ukonczone = $("#lista li.gotowe").length;
                 let procent = Math.round((ukonczone / wszystkie) * 100);
