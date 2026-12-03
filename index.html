@@ -47,7 +47,13 @@
                         $(this).hide();
                     }
 
-                    //zrobic ify z aktualnym filtrem i gotowe i priorytetem
+                    if(aktualnyFiltr === "aktywne" && czyGotowe === true){
+                        pokaz = false;
+                    } else if(aktualnyFiltr === "ukonczone" && czyGotowe === false){
+                        pokaz = false;
+                    } else if(wybranyPriorytet !== "wszystkie" && maPriorytet === false){
+                        pokaz = false;
+                    }
 
                     if(widoczne === 0) {
                         $("#brak_zadan").show();
@@ -73,7 +79,13 @@
                     let pokaz = true;
                     let maPriorytet = $(this).hasClass(wybranyPriorytet);
 
-                    //zrobic ify z aktualnym filtrem i gotowe i priorytetem
+                    if(aktualnyFiltr === "aktywne" && czyGotowe === true){
+                        pokaz = false;
+                    } else if(aktualnyFiltr === "ukonczone" && czyGotowe === false){
+                        pokaz = false;
+                    } else if(wybranyPriorytet !== "wszystkie" && maPriorytet === false){
+                        pokaz = false;
+                    } 
 
                     if(pokaz === true){
                         $(this).show();
@@ -83,7 +95,7 @@
                     }
                 })
 
-                if(widocznych === 0){
+                if(widoczne === 0){
                     $("#brak_zadan").show();
                 } else{
                     $("#brak_zadan").hide();
@@ -97,6 +109,36 @@
             $("#lista").on("click", ".przycisk_usun", function(){
 
             })
+
+            $("#filtrWszystkie").on("click", function(){
+                aktualnyFiltr = "wszystkie";
+                let wybranyPriorytet = $("#filtr_priorytet").val();
+                let widoczne = 0;
+
+                $("#lista li").each(function(){
+                    let czyGotowe = $(this).hasClass("gotowe");
+                    let maPriorytet = $(this).children(".etykieta").hasClass(wybranyPriorytet);
+                    let pokaz = true;
+
+                    if(wybranyPriorytet !== "wszystkie" && maPriorytet === false){
+                        pokaz = false;
+                    } 
+
+                    if(pokaz === true){
+                        $(this).show();
+                        widoczne++;
+                    } else{
+                        $(this).hide();
+                    }
+                });
+
+                if(widoczne === 0){
+                    $("#brak_zadan").show();
+                } else{
+                    $("#brak_zadan").hide();
+                }
+            });
+
 
         })
     </script>
