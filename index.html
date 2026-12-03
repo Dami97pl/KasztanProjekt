@@ -173,6 +173,39 @@
                 }
             });
 
+            $("#filtrUkonczone").on("click", function(){
+                aktualnyFiltr = "ukonczone";
+                let wybranyPriorytet = $("#filtr_priorytet").val();
+                let widoczne = 0;
+
+                $("#lista li").each(function(){
+                    let czyGotowe = $(this).hasClass("gotowe");
+                    let maPriorytet = $(this).children(".etykieta").hasClass(wybranyPriorytet);
+                    let pokaz = true;
+
+                    if(czyGotowe === false){
+                        pokaz = false;
+                    } 
+                    
+                    if(wybranyPriorytet !== "wszystkie" && maPriorytet === false){
+                        pokaz = false;
+                    }
+
+                    if(pokaz === true){
+                        $(this).show();
+                        widoczne++;
+                    } else{
+                        $(this).hide();
+                    }
+                });
+
+                if(widoczne === 0){
+                    $("#brak_zadan").show();
+                } else{
+                    $("#brak_zadan").hide();
+                } 
+            });
+
         })
     </script>
 </head>
