@@ -11,6 +11,7 @@
         $(function(){
             let aktualnyFiltr = "wszystkie";
 
+            //Dodawanie nowego zadania
             $("#formularz").submit(function(e){
                 e.preventDefault();
 
@@ -33,6 +34,7 @@
                     $("#brak_zadan").hide();
                 }
 
+                //Licznik i filtry
                 let wszystkie = $('#lista li').length;
                 let ukonczone = $("#lista li.gotowe").length;
                 let procent = Math.round((ukonczone / wszystkie) * 100);
@@ -69,6 +71,7 @@
                 })
             })
 
+            //Przycisk gotowe do skończonych zadań
             $("#lista").on("click", ".przycisk_gotowe", function(){
                 $(this).parent().toggleClass("gotowe");
 
@@ -108,6 +111,7 @@
                 }
             })
 
+            //Przycisk edytuj oraz zapisz dla edycji treści zadania
             $("#lista").on("click", ".przycisk_edytuj", function(){
                 let li = $(this).parent();
 
@@ -128,6 +132,7 @@
                 }
             })
 
+            //Przycisk usuń do usuwania pojedynczego zadania
             $("#lista").on("click", ".przycisk_usun", function(){
                 if(confirm("Czy na pewno chcesz usunąć?")){
                     $(this).parent().remove();
@@ -148,6 +153,7 @@
                 }
             })
 
+            //Filtry statusu (przyciski)
             $("#filtrWszystkie").on("click", function(){
                 aktualnyFiltr = "wszystkie";
                 let wybranyPriorytet = $("#filtr_priorytet").val();
@@ -244,7 +250,7 @@
                 } 
             });
 
-
+            //Filtr priorytetu (select)
             $("#filtr_priorytet").on("change", function(){
                 let wybranyPriorytet = $(this).val();
                 let widoczne = 0;
@@ -278,6 +284,7 @@
                 } 
             });
 
+            //Zaznacz wszystkie zadania jako gotowe
             $("#wszystkie_gotowe").on("click", function(){
                 $("#lista li").addClass("gotowe");
                 $("#filtr_priorytet").change();
@@ -291,6 +298,7 @@
                 } 
             });
 
+            //Usuń wszystkie ukończone zadania
             $("#usun_ukonczone").on("click", function(){
                 $("#lista li.gotowe").remove();
 
