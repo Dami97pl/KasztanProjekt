@@ -6,6 +6,7 @@
     <title>Menedżer zadań (TO-DO)</title>
     <link rel="stylesheet" href="main.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script>
         $(function(){
             let aktualnyFiltr = "wszystkie";
@@ -306,48 +307,63 @@
         })
     </script>
 </head>
-<body>
-    <div id="kontener">
-        <header>
-            <h1>Menedżer zadań (TO-DO)</h1>
-        </header>
+<body class="py-5 bg-dark">
+    <div id="kontener" class="container">
+        <div class="card">
+            <header class="card-header bg-primary text-white text-center py-3">
+                <h2 class="mb-0">Menedżer zadań (TO-DO)</h2>
+            </header>
 
-        <div id="zawartosc">
-            <form id="formularz">
-                <input type="text" id="tresc" placeholder="Treść zadania (min. 3 znaki)">
-                <select id="priorytet">
-                    <option value="niski">Niski</option>
-                    <option value="sredni" selected>Średni</option>
-                    <option value="wysoki">Wysoki</option>
-                </select>
-                <button type="submit">Dodaj</button>
-                <p id="blad"></p>
-            </form>
+            <div id="zawartosc" class="card-body p-4">
+                <form id="formularz" class="row mb-3">
+                    <div class="col-md-7">
+                        <input type="text" id="tresc" class="form-control" placeholder="Treść zadania (min. 3 znaki)">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="priorytet" class="form-select">
+                            <option value="Niski">Niski</option>
+                            <option value="Średni" selected>Średni</option>
+                            <option value="Wysoki">Wysoki</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Dodaj</button>
+                    </div>
+                    <p id="blad" class="mb-0 sm"></p>
+                </form>
 
-            <div id="filtry">
-                <button type="button" id="filtrWszystkie">Wszystkie</button>
-                <button type="button" id="filtrAktywne">Aktywne</button>
-                <button type="button" id="filtrUkonczone">Ukończone</button>
-                <select id="filtr_priorytet">
-                    <option value="wszystkie">Wszystkie priorytety</option>
-                    <option value="niski">Niski</option>
-                    <option value="sredni">Średni</option>
-                    <option value="wysoki">Wysoki</option>
-                </select>
-            </div>
+                <div id="filtry" class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+                    <div class="btn-group">
+                        <button type="button" id="filtrWszystkie" class="btn btn-outline-secondary btn-sm">Wszystkie</button>
+                        <button type="button" id="filtrAktywne" class="btn btn-outline-secondary btn-sm">Aktywne</button>
+                        <button type="button" id="filtrUkonczone" class="btn btn-outline-secondary btn-sm">Ukończone</button>
+                    </div>
+                    <div>
+                        <select id="filtr_priorytet" class="form-select form-select-sm">
+                            <option value="wszystkie">Wszystkie priorytety</option>
+                            <option value="Niski">Niski</option>
+                            <option value="Średni">Średni</option>
+                            <option value="Wysoki">Wysoki</option>
+                        </select>
+                    </div>
+                </div>
 
-            <div id="pasek">
-                <div id="licznik_zadan">Zadań: 0, ukończonych: 0 (0%)</div>
-                <button type="button" id="wszystkie_gotowe">Zaznacz wszystkie jako gotowe</button>
-                <button type="button" id="usun_ukonczone">Usuń ukończone</button>
-            </div>
+                <div id="pasek" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div id="licznik_zadan" class="fw-bold text-success">Zadań: 0, ukończonych: 0 (0%)</div>
+                    <div class="btn-group">
+                        <button type="button" id="wszystkie_gotowe" class="btn btn-success">Zaznacz wszystkie jako gotowe</button>
+                        <button type="button" id="usun_ukonczone" class="btn btn-danger">Usuń ukończone</button>
+                    </div>
+                </div>
 
-            <ul id="lista"></ul>
+                <ul id="lista" class="list-group mb-3"></ul>
 
-            <div id="div_brak">
-                <p id="brak_zadan">Brak zadań do wyświetlenia</p>
+                <div id="div_brak">
+                    <p id="brak_zadan" class="alert alert-info text-center">Brak zadań do wyświetlenia</p>
+                </div>
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>

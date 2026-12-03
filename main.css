@@ -13,22 +13,26 @@ header{
 }
 
 #kontener{
-    background-color: #8dbeee;
+    max-width: 750px;
 }
 
-.niski{
-    background-color: red;
+.Niski{
+    background-color: rgba(252, 49, 49, 0.692);
+    font-weight: bold;
 }
 
-.sredni{
+.Średni{
     background-color: yellow;
+    font-weight: bold;
 }
 
-.wysoki{
+.Wysoki{
     background-color: lightgreen;
+    font-weight: bold;
 }
 
 .gotowe{
-    color: crimson;
-    font-style: italic;
+    color: rgb(51, 113, 247);
+    font-family: Verdana, sans-serif;
+    text-decoration: line-through;
 }
