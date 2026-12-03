@@ -286,7 +286,21 @@
             });
 
             $("#usun_ukonczone").on("click", function(){
+                $("#lista li.gotowe").remove();
 
+                let wszystkie = $("#lista li").length;
+                let ukonczone = $("#lista li.gotowe").length;
+                let procent = 0;
+                if (wszystkie >= 0){
+                    procent = Math.round((ukonczone / wszystkie) * 100);
+                    $("#licznik_zadan").text("Zadań: " + wszystkie + ", ukończonych: " + ukonczone + " (" + procent + "%)");
+                } 
+
+                if($("#lista li:visible").length === 0){
+                    $("#brak_zadan").show();
+                } else{
+                    $("#brak_zadan").hide();
+                } 
             })
 
         })
