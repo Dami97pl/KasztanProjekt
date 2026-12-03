@@ -206,6 +206,48 @@
                 } 
             });
 
+
+            $("#filtr_priorytet").on("change", function(){
+                let wybranyPriorytet = $(this).val();
+                let widoczne = 0;
+
+                $("#lista li").each(function(){
+                    let czyGotowe = $(this).hasClass("gotowe");
+                    let maPriorytet = $(this).children(".etykieta").hasClass(wybranyPriorytet);
+                    let pokaz = true;
+
+                    if(aktualnyFiltr === "aktywne" && czyGotowe === true){
+                        pokaz = false;
+                    } else if(aktualnyFiltr === "ukonczone" && czyGotowe === false){
+                        pokaz = false;
+                    } else if(wybranyPriorytet !== "wszystkie" && maPriorytet === false){
+                        pokaz = false;
+                    }
+
+                    if(pokaz === true){
+                        $(this).show();
+                        widoczne++;
+                    } else{
+                        $(this).hide();
+                    }
+                });
+
+                if(widoczne === 0){
+                    $("#brak_zadan").show();
+                } 
+                else{
+                    $("#brak_zadan").hide();
+                } 
+            });
+
+            $("#wszystkie_gotowe").on("click", function(){
+
+            });
+
+            $("#usun_ukonczone").on("click", function(){
+
+            })
+
         })
     </script>
 </head>
