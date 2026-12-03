@@ -103,7 +103,23 @@
             })
 
             $("#lista").on("click", ".przycisk_edytuj", function(){
-                
+                let li = $(this).parent();
+
+                if($(this).text() === "Edytuj"){
+                    let staryTekst = li.children(".tresc").text();
+                    li.children(".tresc").html("<input type='text' value='" + staryTekst + "'>");
+                    $(this).text("Zapisz");
+                } else{
+                    let nowyTekst = li.children(".tresc").children("input").val().trim();
+
+                    if(nowyTekst.length < 3){
+                        alert("Treść musi mieć co najmniej 3 znaki!");
+                        return;
+                    }
+
+                    li.children(".tresc").text(nowyTekst);
+                    $(this).text("Edytuj");
+                }
             })
 
             $("#lista").on("click", ".przycisk_usun", function(){
